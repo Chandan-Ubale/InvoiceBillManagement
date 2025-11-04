@@ -5,26 +5,14 @@ using MongoDB.Driver;
 
 namespace InvoiceBillManagement.Infrastructure.Repositories
 {
-    public class InvoiceRepository : IInvoiceRepository
+    public class InvoiceCommandRepositories : IInvoiceCommandRepository
     {
         private readonly IMongoCollection<Invoice> _invoices;
 
-        public InvoiceRepository(MongoDbContext mongoDbContext)
+        public InvoiceCommandRepositories(MongoDbContext _dbContext)
         {
-            _invoices = mongoDbContext.Invoices;
+            _invoices = _dbContext.Invoices;
         }
-
-        public async Task<IEnumerable<Invoice>> getAllInvoice() =>
-            await _invoices.Find(_ => true).ToListAsync();
-
-        public async Task<Invoice> getByInvoiceNumber(string invoiceNumber) =>
-            await _invoices.Find(i => i.InvoiceNumber == invoiceNumber).FirstOrDefaultAsync();
-
-        public async Task<Invoice?> getLastInvoice() =>
-            await _invoices.Find(_ => true)
-                .SortByDescending(i => i.CreatedAt)
-                .FirstOrDefaultAsync();
-
         public async Task createInvoice(Invoice invoice) =>
             await _invoices.InsertOneAsync(invoice);
 

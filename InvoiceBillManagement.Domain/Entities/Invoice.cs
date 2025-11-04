@@ -5,7 +5,7 @@ using MongoDB.Bson.Serialization.Attributes;
 
 namespace InvoiceBillManagement.Domain.Entities
 {
-    public class Invoice : IInvoice
+    public class Invoice : IInvoice, IAggregateRoot
     {
         [BsonId]
         [BsonRepresentationAttribute(BsonType.ObjectId)]
@@ -14,7 +14,7 @@ namespace InvoiceBillManagement.Domain.Entities
         public string InvoiceNumber { get; set; } = string.Empty;
         [BsonElement("ClientName")]
         public string ClientName { get; set; } = string.Empty;
-        [BsonElement("ClentEmail")]
+        [BsonElement("ClientEmail")]
         public string ClientEmail { get; set; } = string.Empty;
         [BsonElement("IssueDate")]
         public DateTime IssueDate { get; set; } = DateTime.Now;
@@ -36,7 +36,9 @@ namespace InvoiceBillManagement.Domain.Entities
         public string? Description { get; set; }
         [BsonElement("CreatedAt")]
         public DateTime CreatedAt { get; set; } = DateTime.Now;
-        [BsonElement("ModiefiedOn")]
+        [BsonElement("ModifiedOn")]
         public DateTime UpdatedAt { get; set; }
     }
+
+    public interface IAggregateRoot { }
 }

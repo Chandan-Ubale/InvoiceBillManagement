@@ -6,29 +6,31 @@ namespace InvoiceBillManagement.Application.Services
 {
     public class InvoiceService : IInvoiceService
     {
-        private readonly IInvoiceRepository _invoiceRepository;
+        private readonly IInvoiceCommandRepository _commandRepo;
+        private readonly IInvoiceQueryRepository _queryRepo;
 
-        public InvoiceService(IInvoiceRepository invoiceRepository)
+        public InvoiceService(IInvoiceCommandRepository commandRepo,IInvoiceQueryRepository queryRepo)
         {
-            _invoiceRepository = invoiceRepository;
+            _commandRepo = commandRepo;
+            _queryRepo = queryRepo;
         }
 
         public async Task<IEnumerable<Invoice>> getAllInvoiceAsync() =>
-            await _invoiceRepository.getAllInvoice();
+            await _queryRepo.getAllInvoice();
 
         public async Task<Invoice> getInvoiceByInvoiceNumberAsync(string invoiceNumber) =>
-            await _invoiceRepository.getByInvoiceNumber(invoiceNumber);
+            await _queryRepo.getInvoiceByInvoiceNumber(invoiceNumber);
 
         public async Task<Invoice?> getLastInvoiceAsync() =>
-            await _invoiceRepository.getLastInvoice();
+            await _queryRepo.getLastInvoiceIndex();
 
         public async Task createInvoiceAsync(Invoice invoice) =>
-            await _invoiceRepository.createInvoice(invoice);
+            await _commandRepo.createInvoice(invoice);
 
         public async Task updateInvoiceAsync(string invoiceNumber, Invoice invoice) =>
-            await _invoiceRepository.updateInvoice(invoiceNumber, invoice);
+            await _commandRepo.updateInvoice(invoiceNumber, invoice);
 
         public async Task deleteInvoiceAsync(string invoiceNumber) =>
-            await _invoiceRepository.deleteInvoice(invoiceNumber);
+            await _commandRepo.deleteInvoice(invoiceNumber);
     }
 }

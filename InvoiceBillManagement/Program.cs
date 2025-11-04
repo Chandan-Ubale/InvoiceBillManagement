@@ -18,7 +18,8 @@ builder.Services.Configure<MongoDbSettings>(
 
 
 builder.Services.AddSingleton<MongoDbContext>();
-builder.Services.AddScoped<IInvoiceRepository, InvoiceRepository>();
+builder.Services.AddScoped<IInvoiceCommandRepository, InvoiceCommandRepositories>();
+builder.Services.AddScoped<IInvoiceQueryRepository, InvoiceQueryRepositories>();
 builder.Services.AddScoped<IInvoiceService, InvoiceService>();
 builder.Services.AddScoped<IValidator<Invoice>, InvoiceValidator>();
 builder.Services.AddScoped<InvoiceQuery>();
